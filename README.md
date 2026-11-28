@@ -59,9 +59,9 @@ A source-built, multi-arch, rootless container image for **Cloudflare Tunnel (`c
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 45.4 MB, arm64: 139.4 MB` |
-| Last verified build (UTC) | `2026-11-27` |
-| Published multi-arch digest | `dgcosenza/cloudflared@sha256:4878584c04b0cfec9cfd8d1a93f0fd9656fb37359123137269b4b01b21e2afb5` |
-| GHCR mirror | `ghcr.io/dgcosenza/cloudflared@sha256:4878584c04b0cfec9cfd8d1a93f0fd9656fb37359123137269b4b01b21e2afb5` |
+| Last verified build (UTC) | `2026-11-28` |
+| Published multi-arch digest | `dgcosenza/cloudflared@sha256:44f23d162b9ed192f058a713aa6054f503f9c3d5042fe0c026c300708c6e494c` |
+| GHCR mirror | `ghcr.io/dgcosenza/cloudflared@sha256:44f23d162b9ed192f058a713aa6054f503f9c3d5042fe0c026c300708c6e494c` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
 <!-- versions:end -->

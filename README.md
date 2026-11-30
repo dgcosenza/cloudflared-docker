@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/cloudflared-docker?logo=github)](https://github.com/dgcosenza/cloudflared-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/cloudflared?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/cloudflared)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/cloudflared/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/cloudflared)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/cloudflared-docker/pkgs/container/cloudflared)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/cloudflared-docker/pkgs/container/cloudflared)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/cloudflared-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-Apache--2.0-green?logo=opensourceinitiative&logoColor=white)](https://github.com/cloudflare/cloudflared/blob/master/LICENSE)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/cloudflared-docker?logo=github)](https://github.com/dgcosenza/cloudflared-docker/issues)
@@ -33,6 +33,7 @@ A source-built, multi-arch, rootless container image for **Cloudflare Tunnel (`c
 
 - **Docker Hub:** [`dgcosenza/cloudflared`](https://hub.docker.com/r/dgcosenza/cloudflared)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/cloudflared`](https://github.com/dgcosenza/cloudflared-docker/pkgs/container/cloudflared) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/cloudflared`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/cloudflared-docker`](https://github.com/dgcosenza/cloudflared-docker)
 - **Upstream Application:** [`cloudflare/cloudflared`](https://github.com/cloudflare/cloudflared) (`Apache-2.0`)
 
@@ -62,6 +63,7 @@ A source-built, multi-arch, rootless container image for **Cloudflare Tunnel (`c
 | Last verified build (UTC) | `2026-11-30` |
 | Published multi-arch digest | `dgcosenza/cloudflared@sha256:8e46c856ab055ff6ab94d3cd67aa23dd03e00abb76570dae2daf44ada1148b77` |
 | GHCR mirror | `ghcr.io/dgcosenza/cloudflared@sha256:8e46c856ab055ff6ab94d3cd67aa23dd03e00abb76570dae2daf44ada1148b77` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/cloudflared@sha256:8e46c856ab055ff6ab94d3cd67aa23dd03e00abb76570dae2daf44ada1148b77` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (13 upstream-unfixed) |
 <!-- versions:end -->

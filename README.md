@@ -33,7 +33,7 @@ A source-built, multi-arch, rootless container image for **Cloudflare Tunnel (`c
 
 - **Docker Hub:** [`dgcosenza/cloudflared`](https://hub.docker.com/r/dgcosenza/cloudflared)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/cloudflared`](https://github.com/dgcosenza/cloudflared-docker/pkgs/container/cloudflared) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/cloudflared`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/cloudflared`](https://gitlab.com/dgcosenza/containers/container_registry/13089863) (identical signed digest)
 - **Source Repository:** [`dgcosenza/cloudflared-docker`](https://github.com/dgcosenza/cloudflared-docker)
 - **Upstream Application:** [`cloudflare/cloudflared`](https://github.com/cloudflare/cloudflared) (`Apache-2.0`)
 
@@ -46,7 +46,7 @@ A source-built, multi-arch, rootless container image for **Cloudflare Tunnel (`c
 - **Drop-in replacement for `cloudflare/cloudflared`:** Preserves UID/GID `65532:65532` (`nonroot`), `/home/nonroot`, `/etc/cloudflared`, `NO_AUTOUPDATE=true`, and the `cloudflared` CLI entrypoint (wrapped with `tini` as PID 1).
 - **Rootless & read-only rootfs ready:** Verified under `--read-only --cap-drop ALL --security-opt no-new-privileges:true`.
 - **Zero-dependency built-in healthcheck:** Ships `/usr/local/bin/cloudflared-healthcheck` (a tiny static Go binary) probing `http://127.0.0.1:2000/ready` by default — eliminating the need to bind-mount host `busybox`, `curl`, or `wget` just to check tunnel readiness.
-- **Hardened supply chain:** Hadolint + Gitleaks preflight, native multi-arch smoke tests, Dive layer-efficiency gate (`>= 95%`), Syft SPDX + CycloneDX SBOMs, Trivy + Grype (SBOM) zero-fixable all-severity gates, Cosign keyless OIDC signatures & SBOM attestations, SLSA Build L3 provenance, dual-registry publishing, and signed GitHub Releases.
+- **Hardened supply chain:** Hadolint + Gitleaks preflight, native multi-arch smoke tests, Dive layer-efficiency gate (`>= 95%`), Syft SPDX + CycloneDX SBOMs, Trivy + Grype (SBOM) zero-fixable all-severity gates, Cosign keyless OIDC signatures & SBOM attestations, SLSA Build L3 provenance, multi-registry publishing, and signed GitHub Releases.
 
 ---
 
@@ -72,7 +72,7 @@ A source-built, multi-arch, rootless container image for **Cloudflare Tunnel (`c
 
 ## Supported Tags & Tag Policy
 
-Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/cloudflared`) and **GHCR** (`ghcr.io/dgcosenza/cloudflared`), accompanied by an automated signed [GitHub Release](https://github.com/dgcosenza/cloudflared-docker/releases):
+Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/cloudflared`), **GHCR** (`ghcr.io/dgcosenza/cloudflared`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/cloudflared`), accompanied by an automated signed [GitHub Release](https://github.com/dgcosenza/cloudflared-docker/releases):
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -87,6 +87,8 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/clo
 image: dgcosenza/cloudflared:latest@sha256:<digest>
 # or via GitHub Container Registry (identical digest):
 image: ghcr.io/dgcosenza/cloudflared:latest@sha256:<digest>
+# or via GitLab Container Registry (identical digest):
+image: registry.gitlab.com/dgcosenza/containers/cloudflared:latest@sha256:<digest>
 ```
 
 ---
@@ -200,7 +202,7 @@ This image is a drop-in replacement for `cloudflare/cloudflared`:
 
 ## Supply-Chain Verification
 
-Every published digest (multi-arch index and per-architecture manifests) on both Docker Hub and GHCR is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
+Every published digest (multi-arch index and per-architecture manifests) across Docker Hub, GHCR, and GitLab Container Registry is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
 
 ### Verify image signature with Cosign
 
@@ -215,6 +217,12 @@ cosign verify \
   --certificate-identity-regexp="^https://github\.com/dgcosenza/cloudflared-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   dgcosenza/cloudflared:latest
+
+# Or against GitLab Container Registry (identical digest):
+cosign verify \
+  --certificate-identity-regexp="^https://github\.com/dgcosenza/cloudflared-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
+  --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
+  registry.gitlab.com/dgcosenza/containers/cloudflared:latest
 ```
 
 ### Verify SPDX / CycloneDX SBOM attestations
@@ -279,7 +287,7 @@ docker buildx build \
 1. **Preflight & upstream check:** Runs public-content checks, **Hadolint**, and **Gitleaks**; queries the latest official `cloudflare/cloudflared` release via the authenticated GitHub API, resolves the latest stable Go and `debian:trixie-slim` digests, diffs against `versions.json`, and emits `upstream-changes.md`.
 2. **Multi-arch no-cache rebuild:** Builds natively on `linux/amd64` and `linux/arm64` runners with `--no-cache` on schedule, compiles `cloudflared` and `cloudflared-healthcheck` from source, and upgrades all Debian 13 packages (`apt-get update && apt-get -y upgrade`).
 3. **Smoke, Dive & vulnerability gates:** Runs [`tests/smoke.sh`](https://github.com/dgcosenza/cloudflared-docker/blob/main/tests/smoke.sh) natively on both architectures (`--read-only --cap-drop ALL`), enforces the **Dive** efficiency gate (`>= 95%`), generates **Syft** SPDX + CycloneDX SBOMs per arch, and gates publication on **0 fixable findings of any severity** in both **Trivy** (SARIF + JSON + table) and **Grype** (scanning the SPDX SBOM).
-4. **Dual-registry publish & supply-chain signing:** Assembles the multi-arch OCI manifest index on **GHCR** (`ghcr.io/dgcosenza/cloudflared`) and mirrors the identical digest to **Docker Hub** (`dgcosenza/cloudflared`) with tags `latest`, `<version>`, `<version>-<YYYYMMDD>`, and `sha-<short>`; signs every digest and attaches SPDX/CycloneDX SBOM attestations via **Cosign** keyless OIDC; emits **SLSA Build L3** provenance via `actions/attest-build-provenance`; and publishes a signed **GitHub Release** with checksums, Cosign bundle, and SBOMs.
+4. **Multi-registry publish & supply-chain signing:** Assembles the multi-arch OCI manifest index on **GHCR** (`ghcr.io/dgcosenza/cloudflared`) and mirrors the identical digest to **Docker Hub** (`dgcosenza/cloudflared`) and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/cloudflared`) with tags `latest`, `<version>`, `<version>-<YYYYMMDD>`, and `sha-<short>`; signs every digest and attaches SPDX/CycloneDX SBOM attestations via **Cosign** keyless OIDC; emits **SLSA Build L3** provenance via `actions/attest-build-provenance`; and publishes a signed **GitHub Release** with checksums, Cosign bundle, and SBOMs.
 5. **Automated documentation sync:** Commits updated `versions.json`, the README `Current Versions` block, and a dated `CHANGELOG.md` entry (upstream changes, resolved CVEs, sizes, and digest) via `github-actions[bot]` with `[skip ci]` when content changes, then syncs the Docker Hub repository overview and short description via `peter-evans/dockerhub-description`.
 6. **Failure alerting:** If any job fails on `main` or a scheduled run, CI opens or updates a single GitHub issue labeled `ci-failure` with the failing job and run link, and automatically closes it on the next green run.
 

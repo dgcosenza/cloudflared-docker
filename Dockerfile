@@ -46,7 +46,7 @@ WORKDIR /src/healthcheck
 RUN GOARCH="${TARGETARCH:-amd64}" go build -trimpath -ldflags="-s -w" -o /out/cloudflared-healthcheck ./main.go
 
 # ---- Stage 2: hardened Debian 13 (trixie-slim) runtime ----
-FROM ${DEBIAN_BASE} AS runtime
+FROM ${DEBIAN_BASE} AS runtime-root
 
 ARG CLOUDFLARED_VERSION
 ARG GO_VERSION
@@ -67,6 +67,20 @@ RUN apt-get update \
 
 COPY --from=builder --chown=0:0 --chmod=0755 /out/cloudflared /usr/local/bin/cloudflared
 COPY --from=builder --chown=0:0 --chmod=0755 /out/cloudflared-healthcheck /usr/local/bin/cloudflared-healthcheck
+
+# ---- Final stage: flattened rootfs (zero base-upgrade waste in Dive) ----
+FROM scratch AS runtime
+
+ARG CLOUDFLARED_VERSION
+ARG GO_VERSION
+ARG BUILD_DATE=unknown
+ARG IMAGE_REVISION=""
+ARG IMAGE_SOURCE="https://github.com/dgcosenza/cloudflared-docker"
+
+# hadolint ignore=DL3067
+COPY --from=runtime-root / /
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 ENV NO_AUTOUPDATE=true \
     SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt \

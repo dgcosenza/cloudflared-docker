@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1.7
 
-ARG GO_BASE=golang:1.27.4-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28
+ARG GO_BASE=golang:1.27.5-trixie@sha256:523e75d7317f946a01ec5c2be132f9b54a7440a23c82cc1c05410652921e8001
 ARG DEBIAN_BASE=debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
-ARG GO_VERSION=1.27.4
+ARG GO_VERSION=1.27.5
 ARG CLOUDFLARED_VERSION=2026.11.2
 
 # ---- Stage 1: build cloudflared and healthcheck binary from official source ----
@@ -34,8 +34,9 @@ ENV CGO_ENABLED=0 \
     GOFIPS140=off \
     CONTAINER_BUILD=1
 
-RUN GOARCH="${TARGETARCH:-amd64}" go mod download \
-    && GOARCH="${TARGETARCH:-amd64}" go build -trimpath -mod=readonly \
+RUN GOARCH="${TARGETARCH:-amd64}" go get golang.org/x/net@v0.64.0 \
+    && GOARCH="${TARGETARCH:-amd64}" go mod tidy \
+    && GOARCH="${TARGETARCH:-amd64}" go build -trimpath \
       -ldflags="-s -w -X 'main.Version=${CLOUDFLARED_VERSION}' -X 'main.BuildTime=${BUILD_DATE}' -X 'github.com/cloudflare/cloudflared/metrics.Runtime=virtual'" \
       -o /out/cloudflared \
       ./cmd/cloudflared

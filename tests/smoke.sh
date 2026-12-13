@@ -15,12 +15,12 @@ cleanup() {
 }
 trap cleanup EXIT
 
-HARDENED_FLAGS=(--read-only --cap-drop ALL --security-opt no-new-privileges:true --tmpfs /tmp:noexec,nosuid,size=16m)
+HARDENED_FLAGS=(--read-only --cap-drop ALL --security-opt no-new-privileges:true --tmpfs "/tmp:noexec,nosuid,size=16m")
 
 # 1. Verify version output matches official release format under hardened flags
 VER_OUT="$(docker run --rm "${HARDENED_FLAGS[@]}" "$IMAGE" --version)"
 echo "Version output: ${VER_OUT}"
-printf '%s' "$VER_OUT" | grep -qE 'cloudflared version [0-9]{4}\.[0-9]+\.[0-9]+'
+grep -qE 'cloudflared version [0-9]{4}\.[0-9]+\.[0-9]+' <<< "$VER_OUT"
 
 # 2. Verify tunnel CLI subcommand works cleanly under read-only rootfs
 docker run --rm "${HARDENED_FLAGS[@]}" "$IMAGE" tunnel --help >/dev/null
@@ -32,7 +32,7 @@ CHECK_OUT="$(docker run --rm "${HARDENED_FLAGS[@]}" \
       "$(id -u)" "$(id -g)" "$(cat /proc/1/comm)" "${NO_AUTOUPDATE:-}" "$(test -r /etc/ssl/certs/ca-certificates.crt && echo ok || echo missing)"
   ')"
 echo "Runtime check: ${CHECK_OUT}"
-printf '%s' "$CHECK_OUT" | grep -q 'uid=65532 gid=65532 pid1=tini noauto=true ca=ok'
+grep -q 'uid=65532 gid=65532 pid1=tini noauto=true ca=ok' <<< "$CHECK_OUT"
 
 # 4. Start a deterministic local HTTP responder on host loopback to verify
 #    /usr/local/bin/cloudflared-healthcheck on 200 (pass), 503 (fail), and closed port (fail)

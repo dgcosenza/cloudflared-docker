@@ -61,9 +61,9 @@ A source-built, multi-arch, rootless container image for **Cloudflare Tunnel (`c
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 44.9 MB, arm64: 134.7 MB` |
 | Last verified build (UTC) | `2026-12-16` |
-| Published multi-arch digest | `dgcosenza/cloudflared@sha256:3ac1bad3b6e51cd35f6180182af90cf3e0fc2c3318aea874dab8a48d08b68318` |
-| GHCR mirror | `ghcr.io/dgcosenza/cloudflared@sha256:3ac1bad3b6e51cd35f6180182af90cf3e0fc2c3318aea874dab8a48d08b68318` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/cloudflared@sha256:3ac1bad3b6e51cd35f6180182af90cf3e0fc2c3318aea874dab8a48d08b68318` |
+| Published multi-arch digest | `dgcosenza/cloudflared@sha256:e04d7cede003814946cc0e5276c598c432a4ba890772bd201a5f678c48e8e79d` |
+| GHCR mirror | `ghcr.io/dgcosenza/cloudflared@sha256:e04d7cede003814946cc0e5276c598c432a4ba890772bd201a5f678c48e8e79d` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/cloudflared@sha256:e04d7cede003814946cc0e5276c598c432a4ba890772bd201a5f678c48e8e79d` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (12 upstream-unfixed) |
 <!-- versions:end -->

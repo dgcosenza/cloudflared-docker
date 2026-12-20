@@ -29,6 +29,7 @@
 [![Upstream License](https://img.shields.io/badge/upstream-Apache--2.0-green?logo=opensourceinitiative&logoColor=white)](https://github.com/cloudflare/cloudflared/blob/master/LICENSE)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/cloudflared-docker?logo=github)](https://github.com/dgcosenza/cloudflared-docker/issues)
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
+[![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
 A source-built, multi-arch, rootless container image for **Cloudflare Tunnel (`cloudflared`)** on **Debian 13 (`trixie-slim`)**, maintained by **Daniel G. Cosenza from FNX Labs**.
 
@@ -84,6 +85,8 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/clo
 | `sha-<short>` | **Immutable** | Packaging repository Git commit tag. |
 | `<version>` (e.g. `2026.11.2`) | Moving | Latest verified Debian 13 security rebuild of that `cloudflared` release. |
 | `latest` | Moving | Latest verified build tracking the newest official `cloudflared` release. |
+
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin by immutable registry digest rather than an unpinned moving tag:
 

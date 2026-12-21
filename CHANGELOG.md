@@ -12,11 +12,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ### Automated Daily Build
 - Verified components: cloudflared `2026.12.2`, Go toolchain `1.27.5`, Base OS `Debian 13.8 (trixie-slim)`.
 - Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
-- Upstream changes:
-  - Refreshed debian:trixie-slim base image digest.
+- Upstream status: no new upstream release since previous build; refreshed base OS and dependencies.
 - Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (15 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/cloudflared@sha256:4ff4be10a244fa9e949b41d08a2b1bb56f3b5901f0b8420fd8eb350454fb8125` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/cloudflared@sha256:ce5d187d4c499ff7aa1be33a6a6ae5b7475d62d1ab8ae6d50263c4b8f34e7ced` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ---
 
 ## [2026.12.2] — 2026-12-20

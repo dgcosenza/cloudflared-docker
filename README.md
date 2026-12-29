@@ -62,10 +62,10 @@ A source-built, multi-arch, rootless container image for **Cloudflare Tunnel (`c
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 45.0 MB, arm64: 134.8 MB` |
-| Last verified build (UTC) | `2026-12-28` |
-| Published multi-arch digest | `dgcosenza/cloudflared@sha256:95a9fea649e9647ff1c33d7d95605cf240828674b2ed14bffd80c318333a0077` |
-| GHCR mirror | `ghcr.io/dgcosenza/cloudflared@sha256:95a9fea649e9647ff1c33d7d95605cf240828674b2ed14bffd80c318333a0077` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/cloudflared@sha256:95a9fea649e9647ff1c33d7d95605cf240828674b2ed14bffd80c318333a0077` |
+| Last verified build (UTC) | `2026-12-29` |
+| Published multi-arch digest | `dgcosenza/cloudflared@sha256:1886f10849110b4dc66bbfdd9f11d1cdf795e14d5715ae734f464eba3119f1c0` |
+| GHCR mirror | `ghcr.io/dgcosenza/cloudflared@sha256:1886f10849110b4dc66bbfdd9f11d1cdf795e14d5715ae734f464eba3119f1c0` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/cloudflared@sha256:1886f10849110b4dc66bbfdd9f11d1cdf795e14d5715ae734f464eba3119f1c0` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (16 upstream-unfixed) |
 <!-- versions:end -->

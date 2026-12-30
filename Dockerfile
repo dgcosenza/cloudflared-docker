@@ -44,7 +44,18 @@ ENV CGO_ENABLED=0 \
     GOFIPS140=off \
     CONTAINER_BUILD=1
 
-RUN GOARCH="${TARGETARCH:-amd64}" go get golang.org/x/net@v0.64.0 \
+# Patch fixable module CVEs before compiling the official release tag:
+# golang.org/x/net v0.64.0 and OpenTelemetry-Go 1.48.0 (CVE-2026-162188).
+# otlplog is not in the cloudflared module graph; the log exporter fix is 0.24.0.
+RUN GOARCH="${TARGETARCH:-amd64}" go get \
+      golang.org/x/net@v0.64.0 \
+      go.opentelemetry.io/otel@v1.48.0 \
+      go.opentelemetry.io/otel/sdk@v1.48.0 \
+      go.opentelemetry.io/otel/sdk/metric@v1.48.0 \
+      go.opentelemetry.io/otel/trace@v1.48.0 \
+      go.opentelemetry.io/otel/metric@v1.48.0 \
+      go.opentelemetry.io/otel/log@v1.48.0 \
+      go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.48.0 \
     && GOARCH="${TARGETARCH:-amd64}" go mod tidy \
     && GOARCH="${TARGETARCH:-amd64}" go build -trimpath \
       -ldflags="-s -w -X 'main.Version=${CLOUDFLARED_VERSION}' -X 'main.BuildTime=${BUILD_DATE}' -X 'github.com/cloudflare/cloudflared/metrics.Runtime=virtual'" \

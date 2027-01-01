@@ -1,1 +1,1 @@
-Source-built Cloudflare Tunnel (cloudflared) on Debian 13, non-root, daily CVE-scanned.
+Cloudflare Tunnel client to publish local apps without open ports. Hardened Debian 13, 0 CVEs.

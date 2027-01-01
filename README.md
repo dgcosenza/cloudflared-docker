@@ -1,4 +1,4 @@
-# Cloudflared — Hardened Debian 13 (trixie-slim) Image
+# Cloudflared - Hardened Debian 13 (trixie-slim) Image
 
 [![Daily CI](https://github.com/dgcosenza/cloudflared-docker/actions/workflows/daily.yml/badge.svg)](https://github.com/dgcosenza/cloudflared-docker/actions/workflows/daily.yml)
 [![OpenSSF Scorecard Workflow](https://github.com/dgcosenza/cloudflared-docker/actions/workflows/scorecard.yml/badge.svg)](https://github.com/dgcosenza/cloudflared-docker/actions/workflows/scorecard.yml)
@@ -31,6 +31,8 @@
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
+> **What it is for (Web & Reverse Proxy):** Cloudflare Tunnel daemon that securely exposes local web apps, SSH, and private services to the internet via outbound-only connections without opening router ports.
+
 A source-built, multi-arch, rootless container image for **Cloudflare Tunnel (`cloudflared`)** on **Debian 13 (`trixie-slim`)**, maintained by **Daniel G. Cosenza from FNX Labs**.
 
 - **Docker Hub:** [`dgcosenza/cloudflared`](https://hub.docker.com/r/dgcosenza/cloudflared)
@@ -47,7 +49,7 @@ A source-built, multi-arch, rootless container image for **Cloudflare Tunnel (`c
 
 - **Drop-in replacement for `cloudflare/cloudflared`:** Preserves UID/GID `65532:65532` (`nonroot`), `/home/nonroot`, `/etc/cloudflared`, `NO_AUTOUPDATE=true`, and the `cloudflared` CLI entrypoint (wrapped with `tini` as PID 1).
 - **Rootless & read-only rootfs ready:** Verified under `--read-only --cap-drop ALL --security-opt no-new-privileges:true`.
-- **Zero-dependency built-in healthcheck:** Ships `/usr/local/bin/cloudflared-healthcheck` (a tiny static Go binary) probing `http://127.0.0.1:2000/ready` by default — eliminating the need to bind-mount host `busybox`, `curl`, or `wget` just to check tunnel readiness.
+- **Zero-dependency built-in healthcheck:** Ships `/usr/local/bin/cloudflared-healthcheck` (a tiny static Go binary) probing `http://127.0.0.1:2000/ready` by default - eliminating the need to bind-mount host `busybox`, `curl`, or `wget` just to check tunnel readiness.
 - **Hardened supply chain:** Hadolint + Gitleaks preflight, native multi-arch smoke tests, Dive layer-efficiency gate (`>= 95%`), Syft SPDX + CycloneDX SBOMs, Trivy + Grype (SBOM) zero-fixable all-severity gates, Cosign keyless OIDC signatures & SBOM attestations, SLSA Build L3 provenance, multi-registry publishing, and signed GitHub Releases.
 
 ---
@@ -83,7 +85,7 @@ Identical multi-arch OCI digests are published to **Docker Hub** (`dgcosenza/clo
 | `<version>` (e.g. `2026.11.2`) | Moving | Latest verified Debian 13 security rebuild of that `cloudflared` release. |
 | `latest` | Moving | Latest verified build tracking the newest official `cloudflared` release. |
 
-**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays - see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin by immutable registry digest rather than an unpinned moving tag:
 
@@ -311,7 +313,7 @@ docker buildx build \
 
 This repository follows a clear packaging-vs-upstream license split:
 
-- **Container packaging, healthcheck helper, CI workflows, scripts, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/cloudflared-docker/blob/main/LICENSE) — copyright **Daniel G. Cosenza from FNX Labs**.
-- **Bundled upstream software — Cloudflare Tunnel (`upstream: Apache-2.0`):** Copyright Cloudflare, Inc. and contributors — licensed under the [Apache License 2.0](https://github.com/cloudflare/cloudflared/blob/master/LICENSE).
+- **Container packaging, healthcheck helper, CI workflows, scripts, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/cloudflared-docker/blob/main/LICENSE) - copyright **Daniel G. Cosenza from FNX Labs**.
+- **Bundled upstream software - Cloudflare Tunnel (`upstream: Apache-2.0`):** Copyright Cloudflare, Inc. and contributors - licensed under the [Apache License 2.0](https://github.com/cloudflare/cloudflared/blob/master/LICENSE).
 
 Full third-party notices are maintained in [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/cloudflared-docker/blob/main/THIRD-PARTY-NOTICES.md). Release history is maintained in [`CHANGELOG.md`](https://github.com/dgcosenza/cloudflared-docker/blob/main/CHANGELOG.md).
